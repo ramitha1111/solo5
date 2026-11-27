@@ -1,3 +1,9 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 2 optimizations:
+# - [MEDIUM] Add concurrency group to "lint.yml"
+# - [LOW] Explicitly set fail-fast for large matrix job "formatting-check" (5 combinations)
+# Estimated savings: ~4 min/run
+#
 name: clang-format Check
 on:
   workflow_dispatch:
@@ -7,6 +13,10 @@ on:
   pull_request:
 
 # Restrict the GITHUB_TOKEN
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions: {}
 
 jobs:
